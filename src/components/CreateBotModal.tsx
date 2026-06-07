@@ -43,6 +43,11 @@ export default function CreateBotModal({ onClose, onCreated }: CreateBotModalPro
         })
       });
 
+      const contentType = res.headers.get('content-type');
+      if (!contentType || !contentType.includes('application/json')) {
+        throw new Error('Server backend tidak merespon dalam format JSON. Jika Anda mendeploy di Vercel, panel ini tidak akan berfungsi karena Vercel merupakan platform Serverless (tidak mendukung proses background, file write persisten, & WebSockets). Silakan jalankan di Google Cloud Run (melalui AI Studio) atau VPS Anda sendiri agar backend Express & Socket.IO berjalan normal.');
+      }
+
       const data = await res.json();
       if (!res.ok) {
         throw new Error(data.error || 'Gagal membuat bot.');
