@@ -1,0 +1,6 @@
+{
+  "name": "WhatsApp Bot Panel",
+  "description": "WhatsApp Bot Panel - A modern, lightweight dashboard to deploy, build, manage, and monitor Node.js WhatsApp bots with PM2, Socket.IO, and a file manager.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
